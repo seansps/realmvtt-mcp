@@ -12,9 +12,9 @@ import {
 } from "./animations.js";
 
 describe("the catalog", () => {
-  it("mirrors the client's 25 built-in effects", () => {
+  it("mirrors the client's 81 built-in effects", () => {
     // If defaultAnimations.ts gains an entry this is the test that should fail.
-    expect(ANIMATIONS).toHaveLength(25);
+    expect(ANIMATIONS).toHaveLength(81);
   });
 
   it("has no duplicate names, since the name is the stored key", () => {
@@ -46,7 +46,16 @@ describe("the catalog", () => {
   it("only references sounds that exist", () => {
     const sounds = new Set<string>(DEFAULT_SOUNDS);
     for (const anim of ANIMATIONS) {
-      if (anim.sound) expect(sounds, anim.name).toContain(anim.sound);
+      for (const sound of [anim.sound, anim.castSound, anim.impactSound]) {
+        if (sound) expect(sounds, anim.name).toContain(sound);
+      }
+    }
+  });
+
+  it("only lands on impacts that exist and play on the target", () => {
+    for (const anim of ANIMATIONS) {
+      if (!anim.impactAnimationName) continue;
+      expect(findAnimation(anim.impactAnimationName)?.motion, anim.name).toBe("burst");
     }
   });
 });
@@ -88,6 +97,17 @@ describe("buildAnimation", () => {
     // `opacity: 0` and `count: 1` are meaningful values, not "unset".
     const blob = buildAnimation({ animationName: "orb_1", opacity: 0, rotation: 0 });
     expect(blob).toEqual({ animationName: "orb_1", opacity: 0, rotation: 0 });
+  });
+
+  it("writes the layers, keeping an empty string as an explicit none", () => {
+    const layers = {
+      animationName: "blast_1",
+      castSound: "",
+      impactAnimationName: "nova_1",
+      impactSound: "holy-nova",
+      impactScale: 2,
+    };
+    expect(buildAnimation(layers)).toEqual(layers);
   });
 
   it("keeps `false` for the boolean flags rather than dropping them", () => {

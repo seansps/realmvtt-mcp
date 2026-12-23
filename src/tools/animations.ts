@@ -14,7 +14,7 @@
  * key rather than an empty one.
  *
  * ── What `animationName` may be ───────────────────────────────────────────────
- * Either one of the 25 built-in sprite-sheet effects catalogued below, or a path to
+ * Either one of the built-in effects catalogued below, or a path to
  * a campaign WEBM (the "custom animation" browser lists the campaign's own webm
  * uploads). Only the built-ins are global and therefore the only thing this module
  * validates; a custom path is campaign-scoped and passed through untouched.
@@ -56,6 +56,10 @@ export interface AnimationInfo extends Json {
   scale: number;
   /** Sound the effect ships with, if any. */
   sound?: string;
+  /** Layers the effect ships with: a sound before it, and an impact on the target after. */
+  castSound?: string;
+  impactAnimationName?: string;
+  impactSound?: string;
 }
 
 /**
@@ -241,6 +245,485 @@ export const ANIMATIONS: AnimationInfo[] = [
     goodFor: "Acid and poison damage — acid splash, vitriolic sphere, alchemist's fire.",
     scale: 1.0,
   },
+  // Shader effects, which layer a cast sound and an impact round the main effect.
+  {
+    name: "blast_1",
+    motion: "projectile",
+    looks: "A bolt of energy with two strands wound round its path.",
+    goodFor: "Eldritch blast and other force or dark-magic bolts.",
+    scale: 1,
+    sound: "travel-dark",
+    castSound: "cast-dark",
+    impactAnimationName: "burst_1",
+    impactSound: "spell-force",
+  },
+  {
+    name: "beam_1",
+    motion: "projectile",
+    looks: "A crackling beam, there all at once.",
+    goodFor: "Lightning rays, disintegrate, witch bolt; recolor it for any ray.",
+    scale: 1,
+    sound: "travel-lightning",
+    castSound: "cast-arcane",
+    impactAnimationName: "shock_1",
+    impactSound: "impact-lightning",
+  },
+  {
+    name: "chain_1",
+    motion: "projectile",
+    looks: "A thick bolt of lightning striking twice.",
+    goodFor: "Chain lightning, call lightning, storm powers. Play it once per target.",
+    scale: 1,
+    sound: "trap-lightning",
+    castSound: "cast-arcane",
+    impactAnimationName: "sparks_1",
+    impactSound: "impact-lightning",
+  },
+  {
+    name: "arc_1",
+    motion: "projectile",
+    looks: "Thin lightning arcing from the hand.",
+    goodFor: "Shocking grasp and other short-range or touch lightning.",
+    scale: 1,
+    sound: "travel-lightning",
+    impactAnimationName: "shock_1",
+    impactSound: "impact-lightning",
+  },
+  {
+    name: "wave_1",
+    motion: "projectile",
+    looks: "Rings of sound spreading as they fly.",
+    goodFor: "Vicious mockery, dissonant whispers, screams and sonic attacks.",
+    scale: 1,
+    sound: "wind-rush",
+    castSound: "spell-cast",
+    impactAnimationName: "mind_1",
+    impactSound: "impact-psychic",
+  },
+  {
+    name: "notes_1",
+    motion: "projectile",
+    looks: "Notes of music drifting to the target.",
+    goodFor: "Bardic inspiration, songs and other bard magic.",
+    scale: 1,
+    castSound: "bard-strings",
+    impactAnimationName: "music_1",
+    impactSound: "inspire",
+  },
+  {
+    name: "burst_1",
+    motion: "burst",
+    looks: "A burst of energy.",
+    goodFor: "Force damage, and the impact of a bolt of any color.",
+    scale: 1,
+    sound: "spell-force",
+  },
+  {
+    name: "sparks_1",
+    motion: "burst",
+    looks: "Sharp sparks thrown off.",
+    goodFor: "Lightning and metal-on-metal impacts.",
+    scale: 1,
+    sound: "impact-lightning",
+  },
+  {
+    name: "shards_1",
+    motion: "burst",
+    looks: "Ice shards and a breath of cold.",
+    goodFor: "Cold damage on one creature; the impact of an ice bolt.",
+    scale: 1,
+    sound: "trap-frost",
+  },
+  {
+    name: "flash_1",
+    motion: "burst",
+    looks: "A hard flash of light.",
+    goodFor: "Guiding bolt's impact, blinding light, radiant hits.",
+    scale: 1,
+    sound: "spell-radiant",
+  },
+  {
+    name: "wisps_1",
+    motion: "burst",
+    looks: "Dark wisps curling up.",
+    goodFor: "Hex, bane, bestow curse and other curses.",
+    scale: 1,
+    sound: "curse",
+  },
+  {
+    name: "motes_1",
+    motion: "burst",
+    looks: "Motes of light rising off the ground.",
+    goodFor: "Bless, heroism, aid and other buffs.",
+    scale: 1,
+    sound: "buff",
+  },
+  {
+    name: "ring_1",
+    motion: "burst",
+    looks: "Rings of light on the ground.",
+    goodFor: "Wards and protective auras as they go up.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "column_1",
+    motion: "burst",
+    looks: "A column of light falling from above.",
+    goodFor: "Sacred flame and other light from above.",
+    scale: 1,
+    sound: "spell-radiant",
+  },
+  {
+    name: "shimmer_1",
+    motion: "burst",
+    looks: "Hollow rings blinking in and out.",
+    goodFor: "Invisibility, blur, mirror image and other illusions.",
+    scale: 1,
+    sound: "sorcery",
+  },
+  {
+    name: "dome_1",
+    motion: "burst",
+    looks: "A dome of force closing over the creature.",
+    goodFor: "Shield, sanctuary, globe effects.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "rise_1",
+    motion: "burst",
+    looks: "Runes on the ground with light climbing out.",
+    goodFor: "Summoning and conjuring a creature.",
+    scale: 1,
+    sound: "summon",
+  },
+  {
+    name: "mind_1",
+    motion: "burst",
+    looks: "Rings closing on the head, then a flash.",
+    goodFor: "Psychic damage and mind control.",
+    scale: 1,
+    sound: "impact-psychic",
+  },
+  {
+    name: "prism_1",
+    motion: "burst",
+    looks: "Light of every color thrown off.",
+    goodFor: "Chromatic orb, prismatic effects, wild magic.",
+    scale: 1,
+    sound: "spell-radiant",
+  },
+  {
+    name: "mark_1",
+    motion: "burst",
+    looks: "A hunter's reticle closing on the target.",
+    goodFor: "Hunter's mark, aimed shots, marked targets.",
+    scale: 1,
+    sound: "curse",
+  },
+  {
+    name: "music_1",
+    motion: "burst",
+    looks: "Notes of music wheeling up.",
+    goodFor: "Bardic inspiration landing, countercharm.",
+    scale: 1,
+    sound: "inspire",
+  },
+  {
+    name: "roar_1",
+    motion: "burst",
+    looks: "Red fury blasting out over the floor.",
+    goodFor: "Rage, frightful presence, war cries.",
+    scale: 1,
+    sound: "rage-surge",
+  },
+  {
+    name: "surge_1",
+    motion: "burst",
+    looks: "Light streaking up in a sharp burst.",
+    goodFor: "Action surge, haste, smites being readied.",
+    scale: 1,
+    sound: "surge",
+  },
+  {
+    name: "gale_1",
+    motion: "burst",
+    looks: "Streaks of wind wheeling round.",
+    goodFor: "Step of the wind, feather fall, fly, wind magic on one creature.",
+    scale: 1,
+    sound: "wind-rush",
+  },
+  {
+    name: "leaves_1",
+    motion: "burst",
+    looks: "Leaves whirling up.",
+    goodFor: "Wild shape, barkskin and other druid magic.",
+    scale: 1,
+    sound: "leaves",
+  },
+  {
+    name: "door_1",
+    motion: "burst",
+    looks: "A door of light standing over the creature.",
+    goodFor: "Dimension door and planar steps.",
+    scale: 1,
+    sound: "teleport",
+  },
+  {
+    name: "portal_1",
+    motion: "burst",
+    looks: "Runes, spiraling light and a burst.",
+    goodFor: "Teleport, plane shift, arriving or leaving.",
+    scale: 1,
+    sound: "teleport",
+  },
+  {
+    name: "sear_1",
+    motion: "burst",
+    looks: "A brand flaring underfoot, light burning up.",
+    goodFor: "Turn undead, divine smite, holy fire on one creature.",
+    scale: 1,
+    sound: "holy-light",
+  },
+  {
+    name: "radiance_1",
+    motion: "burst",
+    looks: "Light from above and rising golden crosses.",
+    goodFor: "Lay on hands, mass healing, divine healing.",
+    scale: 1,
+    sound: "holy-light",
+  },
+  {
+    name: "aegis_1",
+    motion: "burst",
+    looks: "A field of holy light forming round it.",
+    goodFor: "Shield of faith, holy aura, protection spells.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "armor_1",
+    motion: "burst",
+    looks: "Plates of force forming round it.",
+    goodFor: "Mage armor, stoneskin, temporary hit points.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "mist_1",
+    motion: "burst",
+    looks: "A puff of silver mist.",
+    goodFor: "Misty step, gaseous form, vanishing.",
+    scale: 1,
+    sound: "teleport",
+  },
+  {
+    name: "unravel_1",
+    motion: "burst",
+    looks: "Runes that flare and break apart.",
+    goodFor: "Counterspell, dispel magic, an effect ending.",
+    scale: 1,
+    sound: "spell-force",
+  },
+  {
+    name: "puff_1",
+    motion: "burst",
+    looks: "A puff of gas with droplets.",
+    goodFor: "Poison spray and other single-target poison.",
+    scale: 1,
+    sound: "impact-poison",
+  },
+  {
+    name: "engulf_1",
+    motion: "burst",
+    looks: "Fire wrapping round it from the feet up.",
+    goodFor: "Hellish rebuke, immolation, a creature set on fire.",
+    scale: 1,
+    sound: "trap-fire",
+  },
+  {
+    name: "doom_1",
+    motion: "burst",
+    looks: "Dark rings tightening, then black wisps.",
+    goodFor: "Finger of death, power words, instant death.",
+    scale: 1,
+    sound: "curse",
+  },
+  {
+    name: "timestop_1",
+    motion: "burst",
+    looks: "A pale ring, with motes hanging in the air.",
+    goodFor: "Time stop, slow, stasis.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "crosses_1",
+    motion: "burst",
+    looks: "Green crosses rising.",
+    goodFor: "Cure wounds, healing word, potions.",
+    scale: 1,
+    sound: "heal",
+  },
+  {
+    name: "swirl_1",
+    motion: "burst",
+    looks: "Motes wound round it, rising.",
+    goodFor: "Transformation, polymorph, short teleports.",
+    scale: 1,
+    sound: "teleport",
+  },
+  {
+    name: "sigil_1",
+    motion: "burst",
+    looks: "A circle of runes underfoot.",
+    goodFor: "Abjuration, glyphs, ritual and ward spells.",
+    scale: 1,
+    sound: "ward",
+  },
+  {
+    name: "charm_1",
+    motion: "burst",
+    looks: "Small rings spiraling round the head.",
+    goodFor: "Charm person, sleep, suggestion, enchantments.",
+    scale: 1,
+    sound: "sorcery",
+  },
+  {
+    name: "nova_1",
+    motion: "burst",
+    looks: "Holy light rolling out over the floor.",
+    goodFor: "Channel divinity, turn undead, radiant bursts round a creature.",
+    scale: 1,
+    sound: "holy-nova",
+  },
+  {
+    name: "shock_1",
+    motion: "burst",
+    looks: "Lightning crawling over the creature.",
+    goodFor: "Lightning damage on one creature; the impact of a lightning bolt.",
+    scale: 1,
+    sound: "impact-lightning",
+  },
+  {
+    name: "flames_area_1",
+    motion: "burst",
+    looks: "Flames sweeping over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Fire area spells: burning ground, incendiary cloud.",
+    scale: 1,
+    sound: "impact-fire-big",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "frost_area_1",
+    motion: "burst",
+    looks: "Frost and cold mist over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Ice storm, cone of cold's target area, sleet.",
+    scale: 1,
+    sound: "trap-frost",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "shockwave_area_1",
+    motion: "burst",
+    looks: "A wave of force and dust over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Thunderwave, shatter, earthquake.",
+    scale: 1,
+    sound: "trap-thunder",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "meteors_area_1",
+    motion: "burst",
+    looks: "Four burning rocks falling and exploding. Scale 1 is a 20-foot radius.",
+    goodFor: "Meteor swarm, bombardments.",
+    scale: 1,
+    sound: "travel-fire",
+    castSound: "cast-arcane",
+    impactSound: "impact-fire-big",
+  },
+  {
+    name: "lightning_area_1",
+    motion: "burst",
+    looks: "Bolts leaping from the middle to the edge. Scale 1 is a 20-foot radius.",
+    goodFor: "Lightning areas and storm bursts.",
+    scale: 1,
+    sound: "trap-lightning",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "cloud_area_1",
+    motion: "burst",
+    looks: "A cloud of gas over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Cloudkill, stinking cloud; recolor it for fog or smoke.",
+    scale: 1,
+    sound: "trap-spores",
+    castSound: "cast-dark",
+  },
+  {
+    name: "runes_area_1",
+    motion: "burst",
+    looks: "A great circle of runes. Scale 1 is a 20-foot radius.",
+    goodFor: "Magic circle, glyphs, consecrated ground.",
+    scale: 1,
+    sound: "ward",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "firefall_area_1",
+    motion: "burst",
+    looks: "Fire roaring down out of the sky. Scale 1 is a 20-foot radius.",
+    goodFor: "Flame strike and fire from above.",
+    scale: 1,
+    sound: "impact-fire-big",
+    castSound: "cast-divine",
+  },
+  {
+    name: "lift_area_1",
+    motion: "burst",
+    looks: "Dust and grit streaming upward. Scale 1 is a 20-foot radius.",
+    goodFor: "Reverse gravity, telekinetic areas.",
+    scale: 1,
+    sound: "wind-rush",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "column_area_1",
+    motion: "burst",
+    looks: "Light pouring down over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Sunbeam, dawn, mass blessings.",
+    scale: 1,
+    sound: "spell-radiant",
+    castSound: "cast-divine",
+  },
+  {
+    name: "prism_area_1",
+    motion: "burst",
+    looks: "Rays of every color thrown to the edge. Scale 1 is a 20-foot radius.",
+    goodFor: "Prismatic spray, color spray.",
+    scale: 1,
+    sound: "spell-radiant",
+    castSound: "cast-arcane",
+  },
+  {
+    name: "strike_area_1",
+    motion: "burst",
+    looks: "A great bolt out of the sky. Scale 1 is a 20-foot radius.",
+    goodFor: "Call lightning, a god's wrath.",
+    scale: 1,
+    sound: "trap-lightning",
+    castSound: "cast-nature",
+  },
+  {
+    name: "mind_area_1",
+    motion: "burst",
+    looks: "Rings rippling over a circle. Scale 1 is a 20-foot radius.",
+    goodFor: "Synaptic static, mass suggestion, psychic areas.",
+    scale: 1,
+    sound: "impact-psychic",
+    castSound: "cast-arcane",
+  },
 ];
 
 /** Sound keys an effect may reference, from the client's `DEFAULT_SOUNDS`. */
@@ -261,6 +744,79 @@ export const DEFAULT_SOUNDS = [
   "slash_2",
   "water_1",
   "whip_1",
+  // Casting
+  "cast-arcane",
+  "cast-dark",
+  "cast-divine",
+  "cast-nature",
+  "spell-cast",
+  "summon",
+  "teleport",
+  "ward",
+  "buff",
+  "inspire",
+  "bard-strings",
+  "sorcery",
+  "rage-surge",
+  "surge",
+  "curse",
+  "shadow",
+  "gaze",
+  "rain-call",
+  // Travel
+  "travel-arcane",
+  "travel-dark",
+  "travel-fire",
+  "travel-frost",
+  "travel-lightning",
+  "travel-radiant",
+  "wind-rush",
+  "leaves",
+  "breath-acid",
+  "breath-fire",
+  "breath-frost",
+  "breath-gas",
+  "breath-lightning",
+  // Impact
+  "heal",
+  "holy-light",
+  "holy-nova",
+  "impact-fire-big",
+  "impact-lightning",
+  "impact-poison",
+  "impact-psychic",
+  "impact-small",
+  "impact-wind",
+  "spell-acid",
+  "spell-force",
+  "spell-necrotic",
+  "spell-radiant",
+  "stone-rise",
+  "thunder",
+  "trap-fire",
+  "trap-frost",
+  "trap-lightning",
+  "trap-spores",
+  "trap-thunder",
+  "vines",
+  // Weapons
+  "bow-shot",
+  "arrow-hit",
+  "swing-blade",
+  "swing-blunt",
+  "swing-creature",
+  "swing-tentacle",
+  "miss",
+  "hit-bite",
+  "hit-blunt",
+  "hit-claw",
+  "hit-pierce",
+  "hit-slash",
+  "hit-stab",
+  "hit-thump",
+  "grab-chain",
+  "grab-grip",
+  "grab-organic",
 ] as const;
 
 /** Where an `<fxcontrol field="animation">` lands. The field name is the ruleset's. */
@@ -332,6 +888,10 @@ export interface AnimationOptions {
   moveSpeed?: number;
   count?: number;
   sound?: string;
+  castSound?: string;
+  impactAnimationName?: string;
+  impactSound?: string;
+  impactScale?: number;
   hue?: number;
   contrast?: number;
   brightness?: number;
@@ -353,6 +913,10 @@ export function buildAnimation(opts: AnimationOptions): Json {
     "moveSpeed",
     "count",
     "sound",
+    "castSound",
+    "impactAnimationName",
+    "impactSound",
+    "impactScale",
     "hue",
     "contrast",
     "brightness",
@@ -376,15 +940,16 @@ export function registerAnimationTools(server: McpServer): void {
     {
       title: "List the built-in FX animations",
       description:
-        "The 25 sprite-sheet effects an `<fxcontrol>` field can play — the ones the app's " +
+        "The built-in effects an `<fxcontrol>` field can play — the ones the app's " +
         "'Cast Animation' dropdown offers. Use this before setting an animation so the choice is " +
         "made from what exists rather than guessed.\n\n" +
         "Each entry gives `motion` (`projectile` flies caster→target, `burst` plays at the target, " +
         "`melee` is an up-close hit, `self` plays on the caster), plus what it depicts and what it " +
         "suits. `motion` is the field that usually decides: an area spell wants `burst`, a ranged " +
         "attack wants `projectile`, a self-buff wants `self`.\n\n" +
-        "There are only 25, covering broad elemental and weapon categories — so expect to pick the " +
-        "closest reasonable match, not an exact one. A campaign can also use its own uploaded WEBM " +
+        "`castSound`, `impactAnimationName` and `impactSound` are layers that play before and after " +
+        "the effect without being set; `realm_set_record_animation` can change or silence each. " +
+        "Pick the closest reasonable match, and recolor it with `hue` where that helps. A campaign can also use its own uploaded WEBM " +
         "by passing that path as the animation name.",
       inputSchema: {
         motion: z
@@ -461,6 +1026,22 @@ export function registerAnimationTools(server: McpServer): void {
           .string()
           .optional()
           .describe("Sound key to play with it — one of the `sounds` from `realm_list_animations`."),
+        castSound: z
+          .string()
+          .optional()
+          .describe("Sound key played as it's cast, before the effect. Empty string for none."),
+        impactAnimation: z
+          .string()
+          .optional()
+          .describe(
+            "Built-in effect played on the target as the main one lands, usually a `burst`. Needs a " +
+              "target. Empty string for none.",
+          ),
+        impactSound: z
+          .string()
+          .optional()
+          .describe("Sound key played with the impact. Empty string for none."),
+        impactScale: z.number().optional().describe("Size multiplier for the impact effect."),
         hue: z.number().optional().describe("Hue rotation in degrees, for recolouring an effect."),
         contrast: z.number().optional().describe("Contrast multiplier."),
         brightness: z.number().optional().describe("Brightness multiplier."),
@@ -491,6 +1072,17 @@ export function registerAnimationTools(server: McpServer): void {
         }
       }
 
+      if (
+        args.impactAnimation &&
+        !isCustomAnimation(args.impactAnimation) &&
+        !findAnimation(args.impactAnimation)
+      ) {
+        return text(
+          `\`${args.impactAnimation}\` is not a built-in effect, so it can't be the impact. Call ` +
+            "`realm_list_animations` with `motion: burst` for the ones that suit.",
+        );
+      }
+
       return withAuthRecovery(async () => {
         const { path: endpoint } = client.recordEndpoint(args.type);
         const record = await client.get<Json>(endpoint, args.recordId);
@@ -506,6 +1098,10 @@ export function registerAnimationTools(server: McpServer): void {
               moveSpeed: args.moveSpeed,
               count: args.count,
               sound: args.sound,
+              castSound: args.castSound,
+              impactAnimationName: args.impactAnimation,
+              impactSound: args.impactSound,
+              impactScale: args.impactScale,
               hue: args.hue,
               contrast: args.contrast,
               brightness: args.brightness,
